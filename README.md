@@ -42,8 +42,6 @@ The code implements the colourings with a prescribed permutation $\tau$ of the $
 ```bash
 conda install -n base --override-channels -c conda-forge conda-build
 python -B scripts/setup_conda.py
-conda activate e_cnn_colors
-bash run_main.sh
 ```
 
 With Docker:
