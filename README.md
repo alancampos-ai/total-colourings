@@ -1,8 +1,27 @@
 # Graphs colors  
 
-#### Article: <small><strong>Equivariant total colourings of regular graph-cycle products</strong> <a href=""><img src="https://cdn.simpleicons.org/doi/2dd4bf" alt="DOI" height="14" align="absmiddle"></a> <a href=""><img src="https://cdn.simpleicons.org/zenodo/2dd4bf" alt="Zenodo" height="14" align="absmiddle"></a> <a href="https://drive.google.com/drive/folders/1R9l6bUsQ59eoUDFF8O1g_qeNeTouwofn?usp=drive_link"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google Drive" height="14" align="absmiddle"></a></small>
+#### Article: <small><strong>Total colourings of direct products of regular graphs with cycles</strong> <a href=""><img src="https://cdn.simpleicons.org/doi/2dd4bf" alt="DOI" height="14" align="absmiddle"></a> <a href=""><img src="https://cdn.simpleicons.org/zenodo/2dd4bf" alt="Zenodo" height="14" align="absmiddle"></a> <a href="https://drive.google.com/drive/folders/1R9l6bUsQ59eoUDFF8O1g_qeNeTouwofn?usp=drive_link"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" alt="Google Drive" height="14" align="absmiddle"></a></small>
 
-We study optimal total colourings of $G\times C_m$ under prescribed colour permutations induced by cycle rotation. For nonempty $r$-regular $G$, when $r$ is even or $G$ has a $1$-factor, an equivariant unit-shift $(2r+1)$-colouring exists exactly when $(2r+1)\mid m$. In particular, $\chi_T(G(n,k)\times C_{7t})=7$ for generalized Petersen graphs and $t\geq1$. For $2$-regular graphs, all seven five-colour permutation types are classified; type $(4,1)$ is impossible. A $60$-state transition graph counts labelled colourings and supports output-optimal construction. EqShift is compared with PicoSAT and OR-Tools CP-SAT across $66$ construction and $14$ counting configurations, with full and reduced formulations, $20$ seeds, and $9{,}600$ executions. All three methods agree on feasibility and exact counts. On reduced $C_{40}\times C_{20}$, EqShift reaches $0.063359$ ms median algorithm time, a reduction of $98.14\%$ versus SAT and $99.78\%$ versus CP-SAT. Counting and whole-process rankings vary by configuration.
+A total colouring assigns colours to the vertices and edges of a graph so that adjacent or incident elements receive distinct colours. We prove that $\chi_T(G\times C_m)=2r+1$ for every $r$-regular graph $G$ with $r\geq2$, whenever $m\geq6$ is even or $m\geq2r+1$ is odd. The result follows from a theorem on graphs arranged in $m$ cyclic layers, which also determines $\chi_T$ for the circulants $C_{2m}(1,m-1)$. We complete the classification of generalized Petersen graphs: $\chi_T(G(n,k))=4$ except for $G(5,1)$ and $G(9,3)$. We then prescribe the colour permutation $\tau$ induced by a rotation of $C_m$, and classify and count the resulting colourings for $2$-regular graphs.
+
+#### Main results
+
+| Graph | Total chromatic number | Condition |
+| :-- | :-- | :-- |
+| $G\times C_m$, with $G$ $r$-regular and $r\geq2$ | $2r+1$ | $m\geq6$ even or $m\geq2r+1$ odd |
+| $G(n,k)\times C_m$ | $7$ | $m\geq6$ |
+| $G(n,k)$ | $4$ | all except $G(5,1)$ and $G(9,3)$, where it is $5$ |
+| $C_{2m}(1,m-1)$, with $m\geq4$ | $5$ | all except $m=4$ and $m=7$, where it is $6$ |
+
+#### Code
+
+The code implements the colourings with a prescribed permutation $\tau$ of the $2r+1$ colours. It does not implement the general existence theorems above, which are proved in the article.
+
+* **Construction:** builds a colouring of one layer and lifts it to $G\times C_m$. For the cyclic shift of all colours, it requires $2r+1\mid m$ and, when $r$ is odd, a perfect matching in $G$.
+* **Classification:** for $2$-regular $G$, decides existence for all seven cycle types of five-colour permutations. Type $(4,1)$ never occurs.
+* **Counting:** counts labelled colourings exactly through closed walks in a $60$-state transition graph.
+* **Verification:** checks every colouring independently of the construction.
+* **Comparison:** solves the same instances with PicoSAT and OR-Tools CP-SAT.
 
 #### Dependencies
 
