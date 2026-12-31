@@ -18,17 +18,16 @@ A total colouring assigns colours to the vertices and edges of a graph so that a
 
 The code implements the colourings with a prescribed permutation $\tau$ of the $2r+1$ colours. It does not implement the general existence theorems above, which are proved in the article.
 
-Available now:
-
+* **Construction:** builds a colouring of one layer and lifts it to $G\times C_m$. For the cyclic shift of all colours, it requires $2r+1\mid m$ and, when $r$ is odd, a perfect matching in $G$.
 * **Complete graphs:** provides the $56$ templates used in the proof for $K_n\times C_m$ with $n\leq18$.
 * **Template verification:** checks these templates without any solver.
-
-Available upon publication of the paper:
-
-* **Construction:** builds a colouring of one layer and lifts it to $G\times C_m$. For the cyclic shift of all colours, it requires $2r+1\mid m$ and, when $r$ is odd, a perfect matching in $G$.
 * **Classification:** for $2$-regular $G$, decides existence for all seven cycle types of five-colour permutations. Type $(4,1)$ never occurs.
 * **Counting:** counts labelled colourings exactly through closed walks in a $60$-state transition graph.
 * **Comparison:** solves the same instances with PicoSAT and OR-Tools CP-SAT.
+
+#### Availability
+
+The templates and their verification program are available now. The remaining source code, including the Docker files, will be available upon publication of the paper.
 
 #### Template verification
 
@@ -36,6 +35,25 @@ Requires only Python 3.9 or later.
 
 ```bash
 python scripts/verify_templates.py
+```
+
+#### Dependencies
+
+* Python 3.11
+* NumPy 1.26.4
+* SciPy 1.13.1
+* Matplotlib 3.10.8
+* NetworkX 3.4.2
+* pycosat 0.6.6
+* OR-Tools 9.6
+* Protobuf 4.21.12
+* PyYAML 6.0.2
+
+#### Installation
+
+```bash
+docker compose -f docker/compose.yaml build
+docker compose -f docker/compose.yaml run --rm main
 ```
 
 #### License (MIT)
